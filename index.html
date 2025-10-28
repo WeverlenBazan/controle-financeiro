@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sistema - Início</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand">
+      <div class="logo">WPB</div>
+      <div>
+        <div style="font-weight:800;">Controle Financeiro</div>
+        <div class="kv">Sistema interno</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button onclick="location.href='dashboard.html'">Dashboard</button>
+      <button onclick="location.href='lancamentos.html'">Lançamentos</button>
+      <button onclick="location.href='ganhos.html'">Lançar Ganho</button>
+      <button onclick="location.href='gastos.html'">Lançar Gasto</button>
+    </nav>
+
+    <button class="logout-small" onclick="logout()">Sair</button>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <div class="title">Bem-vindo ao Sistema de Controle Financeiro</div>
+      <div class="actions">
+        <button class="btn btn-ghost" onclick="location.href='dashboard.html'">Ir para Dashboard</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Visão Geral</h2>
+      <p class="kv">Use o menu à esquerda para navegar pelo sistema.</p>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Recuperar Senha</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+<body style="display:flex; align-items:center; justify-content:center; min-height:100vh; background:var(--bg);">
+  <div class="login-wrap">
+    <h1>Recuperar Senha</h1>
+    <p style="margin-bottom: 20px; color: var(--muted);">Preencha o seu e-mail e tente digitar a sua senha.</p>
+    
+    <form id="recuperar-form" style="display:flex; flex-direction:column; gap:10px;">
+      <label for="emailRecuperar">Seu Email</label>
+      <input type="email" id="emailRecuperar" required placeholder="seu@email.com">
+
+      <div style="border: 1px solid var(--border); padding: 10px; border-radius: 6px; margin-top: 10px; background: #fbfdff;">
+        <label style="font-size:12px; color:var(--primary); font-weight:700;">Dica de Segurança:</label>
+        <p style="font-size:14px; margin-top: 4px;">"Data de casamento"</p>
+      </div>
+
+      <label for="senhaLembrada" style="margin-top: 10px;">Digite a Senha (se você lembrou)</label>
+      <input type="password" id="senhaLembrada" required placeholder="********">
+      
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+        <button class="btn btn-ghost" type="button" onclick="location.href='login.html'">Voltar ao Login</button>
+        <button class="btn btn-primary" type="submit">Verificar Senha e Entrar</button>
+      </div>
+    </form>
+
+    <div style="text-align:center; margin-top: 20px;">
+      <button class="btn btn-danger" type="button" onclick="naoLembrou()">Não Lembro a Senha</button>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

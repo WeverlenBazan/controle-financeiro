@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lançar Ganho</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand">
+      <div class="logo">WPB</div>
+      <div>
+        <div style="font-weight:800;">Lançar Ganho</div>
+        <div class="kv">Registrar receita</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button onclick="location.href='dashboard.html'">Dashboard</button>
+      <button onclick="location.href='lancamentos.html'">Lançamentos</button>
+      <button onclick="location.href='ganhos.html'">Lançar Ganho</button>
+      <button onclick="location.href='gastos.html'">Lançar Gasto</button>
+    </nav>
+
+    <button class="logout-small" onclick="logout()">Sair</button>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <div class="title">Lançar Ganho</div>
+      <div class="actions">
+        <button class="btn btn-ghost" onclick="location.href='index.html'">Voltar</button>
+      </div>
+    </div>
+
+    <form id="form-ganho" class="form-card">
+      <div>
+        <label>Nº NF</label>
+        <input type="text" id="nfGanho" placeholder="0000">
+      </div>
+      <div>
+        <label>Data</label>
+        <input type="date" id="dataGanho" required>
+      </div>
+      <div>
+        <label>Empresa</label>
+        <input type="text" id="empresaGanho" required placeholder="Nome da empresa">
+      </div>
+      <div>
+        <label>Valor (R$)</label>
+        <input type="number" id="valorGanho" step="0.01" required>
+      </div>
+      <div>
+        <label>(DDL)</label>
+        <input type="date" id="ddlGanho">
+      </div>
+      <div>
+        <label>Observação</label>
+        <input type="text" id="obsGanho" placeholder="Observações...">
+      </div>
+
+      <div class="full" style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-ghost" type="button" onclick="location.href='lancamentos.html'">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Salvar</button>
+      </div>
+    </form>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

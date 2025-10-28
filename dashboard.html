@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard Financeiro</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+
+<body>
+  <div class="sidebar">
+    <div class="brand">
+      <div class="logo">WPB</div>
+      <div>
+        <div style="font-weight:800;">Controle Financeiro</div>
+        <div class="kv">Painel</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button onclick="location.href='dashboard.html'">Dashboard</button>
+      <button onclick="location.href='lancamentos.html'">Lançamentos</button>
+      <button onclick="location.href='ganhos.html'">Lançar Ganho</button>
+      <button onclick="location.href='gastos.html'">Lançar Gasto</button>
+    </nav>
+
+    <button class="logout-small" onclick="logout()">Sair</button>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <div class="title">Dashboard Financeiro</div>
+      <div class="actions">
+        <div class="kv">Usuário: <strong id="userEmail">-</strong></div>
+        <button class="btn btn-ghost" onclick="location.href='index.html'">Voltar</button>
+      </div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <p>Total Ganhos</p>
+        <h2><span id="totalGanhos">R$ 0,00</span></h2>
+      </div>
+      <div class="card">
+        <p>Total Gastos</p>
+        <h2><span id="totalGastos">R$ 0,00</span></h2>
+      </div>
+      <div class="card">
+        <p>Saldo</p>
+        <h2><span id="saldo">R$ 0,00</span></h2>
+      </div>
+      </div>
+
+    <div class="card">
+      <div class="filters">
+        <div>
+          <label class="kv">Data Início</label><br/>
+          <input type="date" id="dataInicio">
+        </div>
+        <div>
+          <label class="kv">Data Fim</label><br/>
+          <input type="date" id="dataFim">
+        </div>
+        <div style="align-self:flex-end;">
+          <button class="btn btn-primary" onclick="filtrar()">Filtrar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="graficos">
+      <div class="grafico-card card">
+        <h3>Resumo Geral</h3>
+        <canvas id="graficoResumo"></canvas>
+      </div>
+      <div class="grafico-card card">
+        <h3>Evolução</h3>
+        <canvas id="graficoEvolucao"></canvas>
+      </div>
+      <div class="grafico-card card">
+        <h3>Balanço Diário</h3>
+        <canvas id="graficoDiario"></canvas>
+      </div>
+      <div class="grafico-card card">
+        <h3>Ganhos</h3>
+        <canvas id="graficoGanhos"></canvas>
+      </div>
+      <div class="grafico-card card">
+        <h3>Gastos</h3>
+        <canvas id="graficoGastos"></canvas>
+      </div>
+      <div class="grafico-card card">
+        <h3>Evolução Mensal (Geral)</h3>
+        <canvas id="graficoMensal"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Visão Geral do Mês</h3>
+      <div style="display:flex; gap:14px; flex-wrap:wrap; align-items:flex-start;">
+        <div style="min-width:220px;">
+          <p class="kv">Clique em um mês:</p>
+          <div id="meses-botoes" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
+        
+        <div style="flex:1; display:flex; gap: 14px; align-items:flex-start;">
+          
+          <div style="flex: 2;">
+            <canvas id="graficoSumarioMensal"></canvas>
+          </div>
+          
+          <div class="card" style="flex: 1; padding: 14px; min-width: 200px;">
+            <p>Resultado do Mês</p>
+            <h2><span id="resultadoDoMesValor">R$ 0,00</span></h2>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

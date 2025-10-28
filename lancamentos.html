@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lançamentos</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="brand">
+      <div class="logo">WPB</div>
+      <div>
+        <div style="font-weight:800;">Lançamentos</div>
+        <div class="kv">Consulta e edição</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button onclick="location.href='dashboard.html'">Dashboard</button>
+      <button onclick="location.href='lancamentos.html'">Lançamentos</button>
+      <button onclick="location.href='ganhos.html'">Lançar Ganho</button>
+      <button onclick="location.href='gastos.html'">Lançar Gasto</button>
+    </nav>
+
+    <button class="logout-small" onclick="logout()">Sair</button>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <div class="title">Lista de Lançamentos</div>
+      <div class="actions">
+        <button class="btn btn-ghost" onclick="location.href='index.html'">Voltar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Ganhos</h3>
+      <table class="table">
+        <thead>
+          <tr><th>Nº NF</th><th>Data</th><th>Empresa</th><th>Valor (R$)</th><th>(DDL)</th><th>Obs</th><th>Ações</th></tr>
+        </thead>
+        <tbody id="listaGanhos"></tbody>
+      </table>
+
+      <div style="margin-top:10px;" class="form-inline">
+        <input type="text" id="nfGanho" placeholder="Nº NF">
+        <input type="date" id="dataGanho">
+        <input type="text" id="empresaGanho" placeholder="Empresa">
+        <input type="number" id="valorGanho" placeholder="Valor" step="0.01">
+        <input type="date" id="ddlGanho" placeholder="(DDL)">
+        <input type="text" id="obsGanho" placeholder="Obs">
+        <button class="btn btn-primary" onclick="salvarDados('ganhos', document.getElementById('nfGanho').value, document.getElementById('dataGanho').value, document.getElementById('empresaGanho').value, document.getElementById('valorGanho').value, document.getElementById('ddlGanho').value, document.getElementById('obsGanho').value)">Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <h3>Gastos</h3>
+      <table class="table">
+        <thead>
+          <tr><th>Nº NF</th><th>Data</th><th>Empresa</th><th>Valor (R$)</th><th>(DDL)</th><th>Obs</th><th>Ações</th></tr>
+        </thead>
+        <tbody id="listaGastos"></tbody>
+      </table>
+
+      <div style="margin-top:10px;" class="form-inline">
+        <input type="text" id="nfGasto" placeholder="Nº NF">
+        <input type="date" id="dataGasto">
+        <input type="text" id="empresaGasto" placeholder="Empresa">
+        <input type="number" id="valorGasto" placeholder="Valor" step="0.01">
+        <input type="date" id="ddlGasto" placeholder="(DDL)">
+        <input type="text" id="obsGasto" placeholder="Obs">
+        <button class="btn btn-primary" onclick="salvarDados('gastos', document.getElementById('nfGasto').value, document.getElementById('dataGasto').value, document.getElementById('empresaGasto').value, document.getElementById('valorGasto').value, document.getElementById('ddlGasto').value, document.getElementById('obsGasto').value)">Adicionar</button>
+      </div>
+    </div>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
